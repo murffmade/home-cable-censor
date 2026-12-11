@@ -6,7 +6,7 @@
 | --- | --- |
 | Page will not open | Server/container is running; address includes `:8791`; device is on the same network; host firewall permits that trusted network. |
 | Port already in use | Stop the conflicting instance or map a different Docker host port. The bundled Roku requires a `:8791` URL, so changing the host port also requires changing that client restriction before building a matching Roku package. |
-| Docker build fails | Read the build log. Check internet/DNS access to Debian, npm, PyPI and Hugging Face; model checksum errors require a clean retry, not bypassing verification. Docker build/NAS compatibility has not been validated here. |
+| Docker build fails | Read the build log. Check internet/DNS access to Debian, npm, PyPI and Hugging Face; model checksum errors require a clean retry, not bypassing verification. The image built in Linux CI; actual NAS compatibility still needs its first-device check. |
 | Compose says media path is missing | Set `MEDIA_FOLDER` in `.env` to an existing absolute NAS/host path. A missing folder is deliberately not created silently. |
 | `EACCES` / permission denied | Set the correct PUID/PGID; give that account read/write on app `data`, read on media and the parent password file. Avoid root/everyone-write workarounds. |
 | No imported videos | In the UI use `/app/media` for Docker; scan the connected folder and inspect import warnings. Native installs need an accessible absolute local folder. |

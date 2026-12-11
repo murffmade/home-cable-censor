@@ -70,7 +70,7 @@ A development test used one local copy of *Halloween II (1981)*. A full scan was
 
 The initial enhanced output contained 195 intervals before the scene-peak filter; the final filter was applied to the complete saved inference output and reduced that to 25. No precision/recall percentage is claimed. No real-movie frames, copyrighted clips or private viewing data are included in this repository.
 
-Node tests check rendered pixels and audio, direct seeks, source preservation, shared resume, revocation of stale copies, parent auth, cancellation and permission/isolation behavior. Python tests check score validation and decision-equivalent crop shortcuts. These are software correctness checks, not model-accuracy guarantees. Docker/DS1821+ performance and physical-device playback remain unvalidated here.
+Node tests check rendered pixels and audio, direct seeks, source preservation, shared resume, revocation of stale copies, parent auth, cancellation and permission/isolation behavior. Python tests check score validation and decision-equivalent crop shortcuts. These are software correctness checks, not model-accuracy guarantees. The Linux Docker image passed an automated build and synthetic end-to-end scan/render/playback check on GitHub. DS1821+ performance and physical-device playback remain unvalidated.
 
 ## Remaining playback limits
 

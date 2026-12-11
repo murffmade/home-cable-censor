@@ -2,7 +2,7 @@
 
 A home television server with live channel lineups, a movie/episode library, web and Roku on-demand playback, shared resume positions, and local AI-assisted scene review.
 
-**Experimental preview.** The scanner can miss graphic violence and flag harmless footage. A parent must review and approve each title before Censor Mode permits it to play. This is not a certified child-safety filter. The Synology container configuration has not yet been built or tested on a DS1821+.
+**Experimental preview.** The scanner can miss graphic violence and flag harmless footage. A parent must review and approve each title before Censor Mode permits it to play. This is not a certified child-safety filter. The Linux container passed an automated build and synthetic scan/playback check on GitHub; it has not been tested on an actual DS1821+.
 
 ## Choose your installation
 

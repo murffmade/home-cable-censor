@@ -6,14 +6,15 @@ import zipfile
 
 root = pathlib.Path(__file__).resolve().parents[1]
 files = {}
-for folder in ['server', 'public', 'roku', 'assets']:
+for folder in ['server', 'public', 'roku', 'assets', 'test']:
     for file in (root / folder).rglob('*'):
         if file.is_file():
             files[file.relative_to(root).as_posix()] = file.read_bytes()
 for name in ['Dockerfile', 'compose.yaml', '.dockerignore', '.env.example', 'package.json', 'package-lock.json', 'TONY-SYNOLOGY.md', 'README.md', 'THIRD_PARTY_NOTICES.md']:
     files[name] = (root / name).read_bytes()
-for name in ['elevenlabs-config.js', 'start-censor.js', 'local-scan-worker.py', 'setup-local-scanner.py', 'scanner-requirements.txt', 'violence-context.py', 'clip-model-LICENSE.txt']:
-    files['scripts/' + name] = (root / 'scripts' / name).read_bytes()
+for script in (root / 'scripts').iterdir():
+    if script.is_file() and script.suffix in ['.js', '.mjs', '.py', '.txt']:
+        files['scripts/' + script.name] = script.read_bytes()
 roku = root / 'dist/home-cable-censor.zip'
 if not roku.is_file():
     raise RuntimeError('Run npm run package:roku first.')

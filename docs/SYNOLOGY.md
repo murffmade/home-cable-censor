@@ -2,6 +2,8 @@
 
 These instructions let Tony install the app on his own network. No connection to another household's server is needed. His media and app data stay on his NAS.
 
+The Linux image has passed a GitHub-hosted container build and a synthetic scan/render/playback test. No actual Synology deployment or performance test is claimed.
+
 The DS1821+ uses an x86-64 AMD Ryzen V1500B and shipped with 4 GB RAM. The package targets `linux/amd64` and CPU inference. Check actual free RAM and other NAS workloads before starting; no DS1821+ performance measurements have been made. The Compose defaults reserve up to 2 GB RAM and two CPU cores for the app. [Synology CPU reference](https://kb.synology.com/en-ca/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have)
 
 ## Before starting

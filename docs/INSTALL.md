@@ -74,7 +74,7 @@ The launcher is foreground-only. For unattended startup, the supplied Docker dep
 
 ## Docker
 
-The supplied Dockerfile and Compose file build a `linux/amd64` image. This image has not been built or run on the development Windows PC because Docker was unavailable there. Perform a first-build and playback smoke test on your target before relying on it.
+The supplied Dockerfile and Compose file build a `linux/amd64` image. GitHub Linux verification built and ran this image, checking local scanning, parent authentication, review enforcement, protected rendering, Range playback and shared resume with synthetic media. Docker was unavailable on the development Windows PC. The image still needs its first build/playback check on the actual target NAS.
 
 1. Copy `.env.example` to `.env`.
 2. Set `MEDIA_FOLDER` to an **existing absolute host path** containing your own videos.
