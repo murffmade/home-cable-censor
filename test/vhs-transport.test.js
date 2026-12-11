@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {tapeTime,tapePosition} from '../public/vhs-transport.js';
+test('VHS transport tracks the full source clock and clamps search destinations',()=>{assert.equal(tapeTime(0),'00:00:00');assert.equal(tapeTime(910.9),'00:15:10');assert.equal(tapeTime(10473),'02:54:33');assert.equal(tapeTime(-1),'00:00:00');assert.equal(tapePosition(-10,100),0);assert.equal(tapePosition(200,100),99.75);assert.equal(tapePosition(80,100),80);});

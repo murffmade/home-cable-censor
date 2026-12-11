@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="ParentalHashTask" extends="Task">
+  <interface>
+    <field id="code" type="string"/>
+    <field id="request" type="integer"/>
+    <field id="result" type="assocarray" alwaysNotify="true"/>
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/ParentalHashTask.brs"/>
+</component>

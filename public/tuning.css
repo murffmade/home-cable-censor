@@ -1,0 +1,7 @@
+.tv-slate.is-loading{isolation:isolate;overflow:hidden;background:#10181f}
+.tv-slate.is-loading::before,.tv-slate.is-loading::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.tv-slate.is-loading::before{background:linear-gradient(90deg,#bebebe 0 14.285%,#baba00 14.285% 28.57%,#00baba 28.57% 42.855%,#00ba00 42.855% 57.14%,#ba00ba 57.14% 71.425%,#ba0000 71.425% 85.71%,#0000ba 85.71%);opacity:.65}
+.tv-slate.is-loading::after{background:repeating-linear-gradient(0deg,#0003 0 1px,transparent 1px 4px),url('/tuning/snow-0.png');opacity:.22;animation:signal-snow .72s steps(1) infinite}
+.tv-slate.is-loading>:is(h2,p,.eyebrow,.slate-mark){background:#080f13ed;color:#f4efe2;padding:8px 18px;border-radius:4px;max-width:90%}
+@keyframes signal-snow{25%{background-image:url('/tuning/snow-1.png')}50%{background-image:url('/tuning/snow-2.png')}75%{background-image:url('/tuning/snow-3.png')}}
+@media(prefers-reduced-motion:reduce){.tv-slate.is-loading::after{animation:none}}

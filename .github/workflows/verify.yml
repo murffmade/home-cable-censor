@@ -1,0 +1,54 @@
+name: Verify source and container
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install media tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - run: npm ci
+      - run: npm test
+      - name: Package Roku
+        run: npm run package:roku
+      - name: Build Linux container with pinned local models
+        run: docker build -t home-cable-censor:ci .
+      - name: Synthetic media and private test state
+        run: |
+          mkdir -p ci-data ci-media
+          printf '%s' 'ci-only-synthetic-parent-password' > ci-parent-password.txt
+          ffmpeg -v error -y -f lavfi -i testsrc2=size=320x180:rate=24:duration=24 -c:v libx264 -pix_fmt yuv420p ci-media/synthetic.mp4
+      - name: Start isolated container
+        run: |
+          docker run -d --name home-cable-ci --read-only --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,size=512m,mode=1777 -p 127.0.0.1:18791:8791 -v "$PWD/ci-data:/app/data" -v "$PWD/ci-media:/app/media:ro" -v "$PWD/ci-parent-password.txt:/run/secrets/parent_password:ro" -e CENSOR_ADMIN_PASSWORD_FILE=/run/secrets/parent_password home-cable-censor:ci
+      - name: End-to-end container check
+        env:
+          CENSOR_TEST_PASSWORD_FILE: ci-parent-password.txt
+        run: node scripts/smoke-container.mjs
+      - name: Python scoring tests
+        run: docker run --rm --entrypoint /opt/scanner/bin/python -v "$PWD/scripts/check-context-scoring.py:/app/scripts/check-context-scoring.py:ro" home-cable-censor:ci /app/scripts/check-context-scoring.py
+      - name: Build Synology source bundle
+        run: python3 scripts/package-synology.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: home-cable-censor-packages
+          path: dist/*.zip
+      - name: Container logs
+        if: failure()
+        run: docker logs --tail=100 home-cable-ci || true
+      - name: Cleanup
+        if: always()
+        run: docker rm -f home-cable-ci || true

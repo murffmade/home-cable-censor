@@ -1,0 +1,46 @@
+services:
+  home-cable-censor:
+    build: .
+    image: home-cable-censor:synology
+    platform: linux/amd64
+    container_name: home-cable-censor
+    restart: unless-stopped
+    init: true
+    user: "${PUID:-1026}:${PGID:-100}"
+    ports:
+      - "8791:8791"
+    environment:
+      TZ: "${TZ:-America/Chicago}"
+      CENSOR_ADMIN_PASSWORD_FILE: /run/secrets/parent_password
+      MAX_TRANSCODERS: "1"
+    secrets:
+      - parent_password
+    volumes:
+      - type: bind
+        source: ./data
+        target: /app/data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${MEDIA_FOLDER:?Set MEDIA_FOLDER in .env to the NAS media folder}
+        target: /app/media
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: 2.0
+    mem_limit: 2g
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+secrets:
+  parent_password:
+    file: ./parent-password.txt

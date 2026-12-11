@@ -1,0 +1,11 @@
+title=Home Cable Censor
+major_version=0
+minor_version=1
+build_version=30
+ui_resolutions=hd
+supports_input_launch=0
+
+# Roku home-screen app icons
+mm_icon_focus_fhd=pkg:/images/channel-icon-fhd.png
+mm_icon_focus_hd=pkg:/images/channel-icon-hd.png
+mm_icon_focus_sd=pkg:/images/channel-icon-sd.png

@@ -1,0 +1,5 @@
+onnxruntime-directml==1.24.4; sys_platform == 'win32'
+onnxruntime==1.24.4; sys_platform != 'win32'
+numpy==2.4.6
+
+pillow==13.0.0

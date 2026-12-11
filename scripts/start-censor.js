@@ -1,0 +1,12 @@
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const root=fileURLToPath(new URL('../',import.meta.url));
+process.env.PORT='8791';
+process.env.LIBRARY_FILE=path.join(root,'data','library.json');
+process.env.MEDIA_DIR=path.join(root,'media');
+process.env.REMOTE_ACCESS_PORT='0';
+process.env.SERVER_DISCOVERY='0';
+process.env.AUTO_IMPORT='0';
+process.env.AUTO_PROMOS='0';
+process.env.MEDIA_ENRICHMENT='0';
+await import('../server/index.js');
