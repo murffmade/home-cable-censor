@@ -85,7 +85,7 @@ test('existing folders stream in place, persist across restarts, and disconnect 
   assert.ok(tape.url.includes('%23')); assert.ok(tape.url.includes('%25'));
   response = await fetch(base + tape.url, { headers: { Range: 'bytes=2-5' } }); assert.equal(response.status, 206); assert.equal(await response.text(), 'cdef');
   response = await fetch(new URL('segment.ts', base + scan.files.find(f => f.name === 'playlist.m3u8').url)); assert.equal(await response.text(), 'segment-data');
-  response = await fetch(`${base}/media/@sources/${source.id}/..%5coutside.txt`); assert.equal(response.status, 403, 'Windows traversal stays inside the selected folder');
+  response = await fetch(`${base}/media/@sources/${source.id}/..%5coutside.txt`); assert.equal(response.status, process.platform === 'win32' ? 403 : 404, 'Backslash traversal is denied; POSIX treats backslash as a filename character');
   const catalog = { revision: (await (await fetch(base + '/api/library')).json()).revision, media: [{ id: 'tape', title: 'Tape', kind: 'program', duration: 10, url: tape.url, format: 'mp4' }], channels: [] };
   response = await fetch(base + '/api/library', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(catalog) }); assert.equal(response.status, 200);
   response = await fetch(base + '/api/sources/' + source.id, { method: 'DELETE' }); assert.equal(response.status, 409, 'in-use folder is protected');
